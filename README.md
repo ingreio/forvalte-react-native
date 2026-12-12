@@ -11,13 +11,12 @@ The flow lives once, in TypeScript (`src/index.ts`). The native modules
 (`ios/ForvalteModule.swift`, `android/.../ForvalteModule.kt`) only talk to the
 store. HTTP and license verification reuse `@ingreio/forvalte`.
 
-## Install
+## Install from GitHub
 
 ```sh
-npm install github:ingreio/forvalte-react-native#v0.1.1
+npm install github:ingreio/forvalte-react-native#v1.0.0
 ```
 
-v0.1.1 is published on GitHub and the command above is verified. Package registry (npm `@ingreio/forvalte-react-native`): not available yet.
 
 ## Use
 
