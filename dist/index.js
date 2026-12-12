@@ -43,6 +43,8 @@ export const Forvalte = {
     },
     offerings() { return s().client.offerings(); },
     entitlement() { const { client, customerId } = s(); return client.entitlement(customerId); },
+    /** Registers the configured customer's name and email (omitted keeps, "" clears). Never grants access. */
+    identify(req = {}) { const { client, customerId } = s(); return client.identify({ id: customerId, name: req.name, email: req.email }); },
     manageSubscriptions() { return s().native.manageSubscriptions(); },
     async buy(offeringId, quantity) {
         const { client, customerId, native } = s();

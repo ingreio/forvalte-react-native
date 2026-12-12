@@ -1,6 +1,6 @@
 {
   "name": "@ingreio/forvalte-react-native",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publishConfig": {
     "access": "public"
   },
@@ -31,7 +31,7 @@
     "test": "tsc -p . && node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@ingreio/forvalte": "github:ingreio/forvalte-js#v1.0.0"
+    "@ingreio/forvalte": "github:ingreio/forvalte-js#v1.1.0"
   },
   "peerDependencies": {
     "expo": ">=50"

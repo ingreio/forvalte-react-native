@@ -9,7 +9,7 @@ redelivers it and `restore()` submits it again with the same idempotency key.
 
 The flow lives once, in TypeScript (`src/index.ts`). The native modules
 (`ios/ForvalteModule.swift`, `android/.../ForvalteModule.kt`) only talk to the
-store. HTTP and license verification reuse `@ingreio/forvalte`.
+store. HTTP and license verification reuse `@ingreio/forvalte` (`sdk/js`).
 
 ## Install from npm
 
@@ -34,6 +34,7 @@ switch (out.outcome) {
 await Forvalte.restore();             // user-initiated: store sync + resubmit, then one entitlement read
 await Forvalte.entitlement();
 await Forvalte.offerings();
+await Forvalte.identify({ name, email }); // at signup/login: registers the customerId; never grants access
 await Forvalte.manageSubscriptions();
 await Forvalte.verifyLicense(token, "my-app", keys); // offline Ed25519
 ```
@@ -54,8 +55,8 @@ the base plan, keeping any replacement (`oldPurchaseToken`, `replacementMode`).
 ## Test
 
 ```sh
-npm install
-npm test
+mise exec -- npm --prefix sdk/react-native ci
+mise exec -- npm --prefix sdk/react-native test
 ```
 
 Tests are offline: a mock native module and mock `fetch` driven through every

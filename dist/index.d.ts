@@ -47,6 +47,13 @@ export declare const Forvalte: {
         offerings: import("@ingreio/forvalte").Offering[];
     }>;
     entitlement(): Promise<Entitlement>;
+    /** Registers the configured customer's name and email (omitted keeps, "" clears). Never grants access. */
+    identify(req?: {
+        name?: string;
+        email?: string;
+    }): Promise<{
+        id: string;
+    }>;
     manageSubscriptions(): Promise<void>;
     buy(offeringId: string, quantity?: number): Promise<FlowOutcome>;
     /** Re-submits every purchase the store still holds, then reads the entitlement once. */
