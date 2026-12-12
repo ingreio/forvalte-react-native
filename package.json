@@ -1,0 +1,44 @@
+{
+  "name": "@forvalte/react-native",
+  "version": "0.1.0",
+  "description": "Forvalte billing for React Native / Expo: StoreKit 2 and Google Play Billing bridged to the Forvalte purchase flow.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ingreio/forvalte-react-native.git"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "ios",
+    "android/build.gradle",
+    "android/src",
+    "expo-module.config.json"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@forvalte/sdk": "github:ingreio/forvalte-js#v0.1.0"
+  },
+  "peerDependencies": {
+    "expo": ">=50"
+  },
+  "peerDependenciesMeta": {
+    "expo": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

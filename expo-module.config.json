@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["ForvalteModule"] },
+  "android": { "modules": ["io.ingreio.forvalte.rn.ForvalteModule"] }
+}
