@@ -1,5 +1,5 @@
 /** The native store bridge (ios/ForvalteModule.swift, android/.../ForvalteModule.kt). Store work only: no billing decisions. */
-import type { Evidence } from "@forvalte/sdk";
+import type { Evidence } from "@ingreio/forvalte";
 export interface StoreTransaction {
     finishToken: string;
     evidence: Evidence;

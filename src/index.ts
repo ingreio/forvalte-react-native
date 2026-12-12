@@ -1,11 +1,11 @@
 /** React Native / Expo facade: purchase context -> native purchase -> server verify -> finish only when the server allows it. */
-import { ForvalteClient, ForvalteError, verifyLicense as verify } from "@forvalte/sdk";
-import type { Entitlement, Evidence, LicenseClaims, PublicKeyEntry } from "@forvalte/sdk";
+import { ForvalteClient, ForvalteError, verifyLicense as verify } from "@ingreio/forvalte";
+import type { Entitlement, Evidence, LicenseClaims, PublicKeyEntry } from "@ingreio/forvalte";
 import { defaultNativeModule, type ForvalteNativeModule, type StoreResult, type StoreTransaction } from "./native.js";
 
 export * from "./native.js";
-export { ForvalteError, LicenseError } from "@forvalte/sdk";
-export type { Entitlement, Evidence, LicenseClaims, Offering, PublicKeyEntry } from "@forvalte/sdk";
+export { ForvalteError, LicenseError } from "@ingreio/forvalte";
+export type { Entitlement, Evidence, LicenseClaims, Offering, PublicKeyEntry } from "@ingreio/forvalte";
 
 export interface ForvalteConfig {
   baseUrl: string;

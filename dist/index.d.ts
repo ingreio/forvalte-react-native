@@ -1,10 +1,10 @@
 /** React Native / Expo facade: purchase context -> native purchase -> server verify -> finish only when the server allows it. */
-import { ForvalteError } from "@forvalte/sdk";
-import type { Entitlement, LicenseClaims, PublicKeyEntry } from "@forvalte/sdk";
+import { ForvalteError } from "@ingreio/forvalte";
+import type { Entitlement, LicenseClaims, PublicKeyEntry } from "@ingreio/forvalte";
 import { type ForvalteNativeModule } from "./native.js";
 export * from "./native.js";
-export { ForvalteError, LicenseError } from "@forvalte/sdk";
-export type { Entitlement, Evidence, LicenseClaims, Offering, PublicKeyEntry } from "@forvalte/sdk";
+export { ForvalteError, LicenseError } from "@ingreio/forvalte";
+export type { Entitlement, Evidence, LicenseClaims, Offering, PublicKeyEntry } from "@ingreio/forvalte";
 export interface ForvalteConfig {
     baseUrl: string;
     /** The app's publishable key; pair it with the signed-in user's `userToken`. */
@@ -44,7 +44,7 @@ export interface RestoreOutcome {
 export declare const Forvalte: {
     configure(c: ForvalteConfig): void;
     offerings(): Promise<{
-        offerings: import("@forvalte/sdk").Offering[];
+        offerings: import("@ingreio/forvalte").Offering[];
     }>;
     entitlement(): Promise<Entitlement>;
     manageSubscriptions(): Promise<void>;

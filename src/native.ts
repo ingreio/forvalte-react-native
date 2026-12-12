@@ -1,5 +1,5 @@
 /** The native store bridge (ios/ForvalteModule.swift, android/.../ForvalteModule.kt). Store work only: no billing decisions. */
-import type { Evidence } from "@forvalte/sdk";
+import type { Evidence } from "@ingreio/forvalte";
 
 export interface StoreTransaction { finishToken: string; evidence: Evidence }
 
@@ -30,6 +30,6 @@ export interface ForvalteNativeModule {
 /** The module Expo registered as "Forvalte" (what `requireNativeModule("Forvalte")` returns). */
 export function defaultNativeModule(): ForvalteNativeModule {
   const m = (globalThis as any).expo?.modules?.Forvalte;
-  if (!m) throw new Error("Forvalte native module not found: rebuild the app with @forvalte/react-native installed");
+  if (!m) throw new Error("Forvalte native module not found: rebuild the app with @ingreio/forvalte-react-native installed");
   return m;
 }

@@ -1,4 +1,4 @@
-# @forvalte/react-native
+# @ingreio/forvalte-react-native
 
 Forvalte billing for React Native / Expo apps: StoreKit 2 on iOS, Google Play
 Billing on Android. The app asks for "this offering, this many seats"; the SDK
@@ -9,20 +9,20 @@ redelivers it and `restore()` submits it again with the same idempotency key.
 
 The flow lives once, in TypeScript (`src/index.ts`). The native modules
 (`ios/ForvalteModule.swift`, `android/.../ForvalteModule.kt`) only talk to the
-store. HTTP and license verification reuse `@forvalte/sdk`.
+store. HTTP and license verification reuse `@ingreio/forvalte`.
 
 ## Install
 
 ```sh
-npm install github:ingreio/forvalte-react-native#v0.1.0
+npm install github:ingreio/forvalte-react-native#v0.1.1
 ```
 
-Registry publish pending: npm `@forvalte/react-native`.
+v0.1.1 is published on GitHub and the command above is verified. Package registry (npm `@ingreio/forvalte-react-native`): not available yet.
 
 ## Use
 
 ```ts
-import { Forvalte } from "@forvalte/react-native";
+import { Forvalte } from "@ingreio/forvalte-react-native";
 
 Forvalte.configure({ baseUrl: "https://api.forvalte.com", apiKey: "pk_live_…", userToken, customerId });
 

@@ -1,8 +1,8 @@
 /** React Native / Expo facade: purchase context -> native purchase -> server verify -> finish only when the server allows it. */
-import { ForvalteClient, ForvalteError, verifyLicense as verify } from "@forvalte/sdk";
+import { ForvalteClient, ForvalteError, verifyLicense as verify } from "@ingreio/forvalte";
 import { defaultNativeModule } from "./native.js";
 export * from "./native.js";
-export { ForvalteError, LicenseError } from "@forvalte/sdk";
+export { ForvalteError, LicenseError } from "@ingreio/forvalte";
 /** Permanent refusals of a real store purchase: finishing is safe and stops redelivery. */
 const FINISH_CODES = new Set(["purchase_owned_by_another_customer", "purchase_unbound", "purchase_not_eligible"]);
 const asError = (e) => e instanceof ForvalteError ? e : new ForvalteError(0, "network_error", String(e), "", "retry");
